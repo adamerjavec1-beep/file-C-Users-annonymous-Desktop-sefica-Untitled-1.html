@@ -1,1 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Message</title>
 
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #171a21, #2d3436);
+      color: white;
+      padding: 20px;
+    }
+
+    .box {
+      width: min(360px, 100%);
+      padding: 32px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(47, 53, 66, 0.95);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: 24px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input {
+      outline: none;
+      color: #20232a;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(0, 206, 201, 0.35);
+    }
+
+    button {
+      background: #00cec9;
+      color: #10201f;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #55efc4;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      color: #55efc4;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    #error {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: #ff7675;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="box">
+    <h1>Enter the Secret Code</h1>
+
+    <form id="codeForm">
+      <input
+        type="password"
+        id="codeInput"
+        placeholder="Type the code"
+        aria-label="Secret code"
+        autocomplete="off"
+      >
+      <button type="submit">Enter</button>
+    </form>
+
+    <p id="error" role="alert"></p>
+
+    <div id="message" role="status">
+      bravisimo uganla si kodo svaka cast lp adam
+    </div>
+  </main>
+
+  <script>
+    const correctCode = "1242012";
+    const form = document.getElementById("codeForm");
+    const codeInput = document.getElementById("codeInput");
+    const message = document.getElementById("message");
+    const error = document.getElementById("error");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (codeInput.value === correctCode) {
+        message.style.display = "block";
+        error.textContent = "";
+        codeInput.disabled = true;
+        form.querySelector("button").disabled = true;
+      } else {
+        message.style.display = "none";
+        error.textContent = "ah skoraj skoraj narobe";
+        codeInput.select();
+      }
+    });
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Message</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #171a21, #2d3436);
+      color: white;
+      padding: 20px;
+    }
+
+    .box {
+      width: min(360px, 100%);
+      padding: 32px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(47, 53, 66, 0.95);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: 24px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input {
+      outline: none;
+      color: #20232a;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(0, 206, 201, 0.35);
+    }
+
+    button {
+      background: #00cec9;
+      color: #10201f;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #55efc4;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      color: #55efc4;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    #error {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: #ff7675;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="box">
+    <h1>Enter the Secret Code</h1>
+
+    <form id="codeForm">
+      <input
+        type="password"
+        id="codeInput"
+        placeholder="Type the code"
+        aria-label="Secret code"
+        autocomplete="off"
+      >
+      <button type="submit">Enter</button>
+    </form>
+
+    <p id="error" role="alert"></p>
+
+    <div id="message" role="status">
+      bravisimo uganla si kodo svaka cast lp adam
+    </div>
+  </main>
+
+  <script>
+    const correctCode = "1242012";
+    const form = document.getElementById("codeForm");
+    const codeInput = document.getElementById("codeInput");
+    const message = document.getElementById("message");
+    const error = document.getElementById("error");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (codeInput.value === correctCode) {
+        message.style.display = "block";
+        error.textContent = "";
+        codeInput.disabled = true;
+        form.querySelector("button").disabled = true;
+      } else {
+        message.style.display = "none";
+        error.textContent = "ah skoraj skoraj narobe";
+        codeInput.select();
+      }
+    });
+  </script>
+
+</body>
+</html>
